@@ -466,7 +466,7 @@ button {
   color: #ffffff;
   font-size: 1rem;
   font-weight: 700;
-  box-shadow: 0 10px 25px -4px var(--accent-glow);
+  box-shadow: none;
   position: relative;
   overflow: hidden;
   transition: all var(--transition-fast);
@@ -485,7 +485,7 @@ button {
 
 .btn-pill-primary:hover {
   transform: translateY(-3px) scale(1.02);
-  box-shadow: 0 16px 32px -4px var(--accent-glow);
+  box-shadow: none;
   color: #ffffff;
 }
 
@@ -759,7 +759,7 @@ section {
   justify-content: center;
   font-size: 1.45rem;
   flex-shrink: 0;
-  box-shadow: 0 8px 16px var(--accent-glow);
+  box-shadow: none;
 }
 
 .edu-institution-info h3 {
@@ -967,7 +967,7 @@ section {
   background-color: var(--accent-blue);
   color: #ffffff;
   border-color: var(--accent-blue);
-  box-shadow: 0 4px 12px var(--accent-glow);
+  box-shadow: none;
 }
 
 .btn-visit-company:hover i {
@@ -983,15 +983,85 @@ section {
 
 .what-i-do-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 28px;
+  grid-template-columns: minmax(240px, 0.72fr) minmax(0, 1.28fr);
+  gap: 24px 42px;
+  align-items: start;
+}
+
+.what-i-do-intro {
+  position: sticky;
+  top: 110px;
+  min-height: 390px;
+  text-align: center;
+}
+
+.what-i-do-character {
+  position: relative;
+  width: min(100%, 390px);
+  height: 390px;
+  margin: 0 auto;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--transition-normal), transform var(--transition-normal);
+}
+
+.what-i-do-character.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.what-i-do-character img {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.what-i-do-dialogue {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100%;
+  padding: 18px 24px;
+  border: 1px solid var(--border-card-hover);
+  border-radius: var(--radius-lg);
+  background: var(--bg-card);
+  color: var(--text-heading);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.45;
+  box-shadow: var(--shadow-sm);
+}
+
+.what-i-do-dialogue::after {
+  content: '';
+  position: absolute;
+  right: 40%;
+  bottom: -11px;
+  width: 18px;
+  height: 18px;
+  border-right: 1px solid var(--border-card-hover);
+  border-bottom: 1px solid var(--border-card-hover);
+  background: var(--bg-card);
+  transform: rotate(45deg);
+}
+
+.what-i-do-services {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  grid-column: 2;
 }
 
 .service-card {
   background-color: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
-  padding: 40px 36px;
+  padding: 24px 26px;
   box-shadow: var(--shadow-sm);
   transition: all var(--transition-normal);
   position: relative;
@@ -1020,38 +1090,26 @@ section {
   opacity: 1;
 }
 
-.service-icon-box {
-  width: 56px;
-  height: 56px;
-  border-radius: var(--radius-md);
-  background: var(--accent-blue-light);
-  color: var(--accent-blue);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.6rem;
-  margin-bottom: 24px;
-  box-shadow: 0 8px 20px var(--accent-glow);
-  transition: all var(--transition-fast);
+.service-card.is-active {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 1px var(--accent-blue);
 }
 
-.service-card:hover .service-icon-box {
-  transform: scale(1.1) rotate(6deg);
-  background: var(--accent-gradient);
-  color: #ffffff;
+.service-card.is-active::after {
+  opacity: 1;
 }
 
 .service-card h3 {
-  font-size: 1.35rem;
+  font-size: 1.2rem;
   font-weight: 700;
-  margin-bottom: 14px;
+  margin-bottom: 8px;
   color: var(--text-heading);
 }
 
 .service-card p {
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--text-main);
-  line-height: 1.75;
+  line-height: 1.65;
 }
 
 /* ==========================================================================
@@ -1104,7 +1162,7 @@ section {
   background: var(--accent-gradient);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 6px 18px var(--accent-glow);
+  box-shadow: none;
 }
 
 .filter-btn.active .count-badge {
@@ -1114,8 +1172,43 @@ section {
 
 .tech-grid {
   display: grid;
-  grid-template-columns: repeat(7, minmax(0, 1fr));
-  gap: 18px;
+  grid-auto-columns: 148px;
+  grid-auto-flow: column;
+  grid-template-rows: 156px;
+  gap: 14px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 4px 14px;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--accent-blue) var(--bg-primary);
+  scrollbar-width: thin;
+}
+
+.tech-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.tech-grid::-webkit-scrollbar-track {
+  border-radius: var(--radius-full);
+  background: var(--bg-primary);
+}
+
+.tech-grid::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-full);
+  background: var(--accent-blue);
+}
+
+.tech-grid:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 4px;
+}
+
+.tech-scroll-hint {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: right;
 }
 
 .tech-card {
@@ -1123,7 +1216,7 @@ section {
   background-color: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-md);
-  padding: 26px 16px;
+  padding: 16px 12px;
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -1132,18 +1225,19 @@ section {
   box-shadow: var(--shadow-xs);
   transition: all var(--transition-normal);
   position: relative;
+  scroll-snap-align: start;
 }
 
 .tech-card:hover {
-  transform: translateY(-6px) scale(1.03);
+  transform: translateY(-2px) scale(1.015);
   box-shadow: var(--shadow-md);
   border-color: var(--border-card-hover);
 }
 
 .tech-card-icon {
-  width: 48px;
-  height: 48px;
-  margin-bottom: 14px;
+  width: 42px;
+  height: 42px;
+  margin-bottom: 8px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1229,7 +1323,7 @@ section {
   background: var(--accent-gradient);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 6px 18px var(--accent-glow);
+  box-shadow: none;
 }
 
 .projects-grid {
@@ -1464,7 +1558,7 @@ section {
   background: var(--accent-gradient);
   color: #ffffff;
   border-color: transparent;
-  box-shadow: 0 4px 14px var(--accent-glow);
+  box-shadow: none;
 }
 
 .page-btn:disabled {
@@ -1512,13 +1606,46 @@ section {
 
 .awards-grid {
   display: grid;
-  grid-template-columns: 1fr;
-  gap: 28px;
-  max-width: 920px;
-  margin: 0 auto;
+  grid-auto-columns: min(760px, 82vw);
+  grid-auto-flow: column;
+  gap: 20px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 8px 4px 16px;
+  overscroll-behavior-inline: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--accent-blue) var(--bg-secondary);
+  scrollbar-width: thin;
+}
+
+.awards-grid::-webkit-scrollbar {
+  height: 8px;
+}
+
+.awards-grid::-webkit-scrollbar-track {
+  border-radius: var(--radius-full);
+  background: var(--bg-secondary);
+}
+
+.awards-grid::-webkit-scrollbar-thumb {
+  border-radius: var(--radius-full);
+  background: var(--accent-blue);
+}
+
+.awards-grid:focus-visible {
+  outline: 2px solid var(--accent-blue);
+  outline-offset: 4px;
+}
+
+.recognition-scroll-hint {
+  margin-bottom: 8px;
+  color: var(--text-muted);
+  font-size: 0.85rem;
+  text-align: right;
 }
 
 .award-card {
+  min-width: 0;
   background-color: var(--bg-card);
   border: 1px solid var(--border-card);
   border-radius: var(--radius-lg);
@@ -1531,6 +1658,7 @@ section {
   transition: all var(--transition-normal);
   position: relative;
   overflow: hidden;
+  scroll-snap-align: start;
 }
 
 .award-card::before {
@@ -1544,7 +1672,7 @@ section {
 }
 
 .award-card:hover {
-  transform: translateY(-6px);
+  transform: translateY(-2px);
   box-shadow: var(--shadow-md);
   border-color: var(--border-card-hover);
 }
@@ -1569,7 +1697,7 @@ section {
   color: var(--accent-blue);
   margin-bottom: 16px;
   position: relative;
-  box-shadow: 0 10px 24px var(--accent-glow);
+  box-shadow: none;
 }
 
 .award-star-chip {
@@ -1585,7 +1713,7 @@ section {
   align-items: center;
   justify-content: center;
   font-size: 0.9rem;
-  box-shadow: 0 2px 8px var(--accent-glow);
+  box-shadow: none;
 }
 
 .award-date-pill {
@@ -1653,14 +1781,14 @@ section {
   color: #ffffff;
   font-size: 0.95rem;
   font-weight: 700;
-  box-shadow: 0 4px 14px var(--accent-glow);
+  box-shadow: none;
   transition: all var(--transition-fast);
   white-space: nowrap;
 }
 
 .btn-leave-feedback:hover {
   transform: translateY(-2px) scale(1.02);
-  box-shadow: 0 8px 22px var(--accent-glow);
+  box-shadow: none;
 }
 
 .comments-grid {
@@ -1731,7 +1859,7 @@ section {
   justify-content: center;
   font-weight: 800;
   font-size: 1.1rem;
-  box-shadow: 0 4px 12px var(--accent-glow);
+  box-shadow: none;
 }
 
 .author-details h4 {
@@ -1776,12 +1904,27 @@ section {
   letter-spacing: -0.03em;
 }
 
+.footer-intro-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+}
+
 .footer-bio {
+  flex: 1;
   font-size: 1.05rem;
   color: var(--footer-muted);
   line-height: 1.75;
   margin-bottom: 36px;
-  max-width: 460px;
+}
+
+.footer-character {
+  flex: 0 0 125px;
+  width: 125px;
+  height: 170px;
+  margin-top: -50px;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .footer-links-row {
@@ -1843,7 +1986,7 @@ section {
   border-color: var(--accent-blue);
   color: #ffffff;
   transform: translateY(-3px);
-  box-shadow: 0 6px 16px var(--accent-glow);
+  box-shadow: none;
 }
 
 .contact-email-text {
@@ -1928,12 +2071,12 @@ textarea.form-control {
   font-weight: 700;
   transition: all var(--transition-fast);
   margin-top: 6px;
-  box-shadow: 0 4px 16px var(--accent-glow);
+  box-shadow: none;
 }
 
 .btn-send-message:hover {
   transform: translateY(-2px);
-  box-shadow: 0 8px 24px var(--accent-glow);
+  box-shadow: none;
 }
 
 .btn-send-message:active {
@@ -2014,7 +2157,7 @@ textarea.form-control {
   font-size: 1.25rem;
   cursor: pointer;
   touch-action: manipulation;
-  box-shadow: 0 4px 16px var(--accent-glow);
+  box-shadow: none;
 }
 
 .game-target[hidden] {
@@ -2059,7 +2202,7 @@ textarea.form-control {
   align-items: center;
   justify-content: center;
   font-size: 1.25rem;
-  box-shadow: 0 8px 24px var(--accent-glow);
+  box-shadow: none;
   transition: all var(--transition-fast);
   opacity: 0;
   visibility: hidden;
@@ -2073,7 +2216,7 @@ textarea.form-control {
 
 .floating-scroll-top:hover {
   transform: translateY(-4px) scale(1.05);
-  box-shadow: 0 12px 30px var(--accent-glow);
+  box-shadow: none;
 }
 
 /* ==========================================================================
@@ -2219,9 +2362,6 @@ textarea.form-control {
    RESPONSIVE DESIGN
    ========================================================================== */
 @media (max-width: 1140px) {
-  .tech-grid {
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-  }
   .projects-grid {
     grid-template-columns: repeat(2, 1fr);
   }
@@ -2278,6 +2418,12 @@ textarea.form-control {
   .comments-grid {
     grid-template-columns: 1fr;
   }
+  .what-i-do-intro {
+    position: static;
+  }
+  .what-i-do-services {
+    grid-column: 1;
+  }
   .footer-contact-grid {
     grid-template-columns: 1fr;
   }
@@ -2306,7 +2452,7 @@ textarea.form-control {
     width: 100%;
   }
   .tech-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-auto-columns: 136px;
   }
   .projects-grid {
     grid-template-columns: 1fr;
@@ -2326,7 +2472,7 @@ textarea.form-control {
 
 @media (max-width: 480px) {
   .tech-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-columns: 124px;
   }
   .container {
     padding-right: 20px;
@@ -2347,6 +2493,12 @@ textarea.form-control {
   }
   .footer-links-row {
     grid-template-columns: 1fr;
+  }
+  .footer-character {
+    flex-basis: 96px;
+    width: 96px;
+    height: 145px;
+    margin-top: -30px;
   }
 }
 
@@ -2510,16 +2662,12 @@ html {
   background: transparent;
 }
 
-.hero-particle-art {
+.hero-character-art {
   display: block;
   width: 100%;
   height: 100%;
-  touch-action: pan-y;
-}
-
-.hero-particle-art:focus-visible {
-  outline: 1px solid var(--accent-blue);
-  outline-offset: 4px;
+  object-fit: contain;
+  object-position: center bottom;
 }
 
 .hero-visual-caption {
