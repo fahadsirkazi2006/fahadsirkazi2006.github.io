@@ -1694,6 +1694,10 @@ section {
   line-height: 1.7;
   margin-bottom: 16px;
   flex-grow: 1;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  overflow: hidden;
 }
 
 .btn-read-more {
@@ -1945,6 +1949,7 @@ textarea.form-control {
 }
 
 .visitor-game {
+  scroll-margin-top: 84px;
   max-width: 720px;
   margin: 0 auto 36px;
   padding: 28px;
@@ -2947,10 +2952,6 @@ section {
 
   .hero-actions {
     justify-content: center;
-  }
-
-  .mode-chip {
-    display: none;
   }
 
   .about-grid {
