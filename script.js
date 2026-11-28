@@ -13,8 +13,52 @@ document.addEventListener('DOMContentLoaded', () => {
   initContactForm();
   initStarCatchGame();
   initScrollTop();
-  initHeroParticleArt();
+  initWhatIDoHover();
 });
+
+function initWhatIDoHover() {
+  const character = document.querySelector('.what-i-do-character');
+  if (!(character instanceof HTMLElement)) return;
+
+  const image = character.querySelector('img');
+  const dialogue = character.querySelector('.what-i-do-dialogue');
+  if (!(image instanceof HTMLImageElement) || !(dialogue instanceof HTMLElement)) return;
+
+  const serviceCards = Array.from(document.querySelectorAll('.service-card[data-character-src]'))
+    .filter((card) => card instanceof HTMLElement);
+  const defaultCard = serviceCards[0];
+  if (!(defaultCard instanceof HTMLElement)) return;
+  let selectedCard = defaultCard;
+
+  const showCharacter = (card) => {
+    image.src = card.dataset.characterSrc;
+    dialogue.textContent = card.dataset.characterDialogue;
+    serviceCards.forEach((serviceCard) => {
+      serviceCard.classList.toggle('is-active', serviceCard === card);
+    });
+    character.classList.add('is-visible');
+  };
+
+  serviceCards.forEach((card) => {
+    const hideIfInactive = () => {
+      if (card.matches(':hover') || card.matches(':focus-within')) {
+        return;
+      }
+      showCharacter(selectedCard);
+    };
+
+    card.addEventListener('mouseenter', () => showCharacter(card));
+    card.addEventListener('mouseleave', hideIfInactive);
+    card.addEventListener('focusin', () => showCharacter(card));
+    card.addEventListener('focusout', hideIfInactive);
+    card.addEventListener('click', () => {
+      selectedCard = card;
+      showCharacter(card);
+    });
+  });
+
+  showCharacter(defaultCard);
+}
 
 // Compact grayscale samples from profile.jpg keep the dot portrait independent of browser image-canvas security.
 const PROFILE_DOT_MAP = [
@@ -603,13 +647,9 @@ const projectData = {
 
 function initModals() {
   // Resume Modal
-  const resumeBtn = document.getElementById('btn-view-resume');
   const resumeModal = document.getElementById('resume-modal');
   const closeResumeBtn = document.getElementById('close-resume-modal');
 
-  if (resumeBtn && resumeModal) {
-    resumeBtn.addEventListener('click', () => openModal(resumeModal));
-  }
   if (closeResumeBtn && resumeModal) {
     closeResumeBtn.addEventListener('click', () => closeModal(resumeModal));
   }
